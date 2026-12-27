@@ -133,7 +133,8 @@ if __name__ == "__main__":
     flows = cash_flows()
     print("Base cash flows:", ", ".join(m(f) for f in flows))
     print(f"NPV at 20%: {m(npv(flows))}   IRR: {irr(flows):.1%}")
-    print(f"35 meals per WEEK instead of per day: {m(project_npv(replace(BASE, meals_per_day=5)))}")
+    weekly_meals = replace(BASE, meals_per_day=BASE.meals_per_day * 52 / 365)
+    print(f"{BASE.meals_per_day:g} meals per week instead of per day: {m(project_npv(weekly_meals))}")
     print(f"Break-even food-court meals per day: {break_even('meals_per_day', 0, 60):.1f}")
     print(f"Break-even multipacks per SKU per week: {break_even('packs_per_sku_week', 10, 60):.1f}")
     for name in ("worst", "base", "best"):
